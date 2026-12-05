@@ -19,6 +19,12 @@
 .annual-results-plot .series-label text {
   pointer-events: bounding-box;
 }
+.annual-results-plot .weekly-point {
+  opacity: 0;
+}
+.annual-results-plot [data-izzi-layout]:not([data-hover-ready]) .izzi-line-series:is(:hover, :focus-within) .weekly-point {
+  opacity: 1;
+}
 /* JavaScript resolves overlapping dots by distance. Without it each dot
    receives pointer events and exposes its native SVG title. */
 .annual-results-plot [data-hover-ready] .weekly-point {
@@ -31,6 +37,7 @@
   stroke: red !important;
 }
 .annual-results-plot .is-active .weekly-point {
+  opacity: 1;
   fill: red !important;
 }
 .annual-results-plot .is-active .series-label text {

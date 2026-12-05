@@ -146,6 +146,9 @@ function bindAnnualGraph(figure, panel, groups) {
     const point = event.target.closest('.weekly-point');
     if (group) choose(group.dataset.collectionKey, point ? Number(point.dataset.week) : undefined);
   });
+  panel.addEventListener('focusout', event => {
+    if (!panel.contains(event.relatedTarget)) choose('');
+  });
   figure.addEventListener('keydown', event => {
     tap = undefined;
     if (event.key === 'Escape') {

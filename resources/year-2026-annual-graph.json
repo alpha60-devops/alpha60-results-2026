@@ -1,14 +1,14 @@
 {
   "schema": "alpha60.results-annual-graph/1",
   "year": 2026,
-  "source_revision": "9bb30ab047517d2828332375fa272cff8499983e",
+  "source_revision": "0b117a5f55f65e9339edbe26cc797be61a7e0562",
   "input_sha256": "8ede82bffe0907aabfef25624e4ce60eadf5dcd4596f562ea27fda4b15417965",
   "generator_sha256": {
-    "annual_results_graph.py": "bad7f04bbfad2f5d84f70f96077fc30b1e229eac557c50959d2fced0f61658e2",
-    "annual-results-graph.css": "f95517c67947b2a7dc7338fb7867acbcad885624a54b7f4fe4952035b96eb5c1",
+    "annual_results_graph.py": "ac22926317f1ea1210620a6d7ba8947037269edfc3fab755ce71a1ef7e601ea9",
+    "annual-results-graph.css": "6a8ca79d5c07e62dc54022a8a87a24df21c554c830882192df11ec94a703a46d",
     "izzi-weekly-graphs.cc": "76961484afed099c8a000b5ace64216c379e751d6a57b540566ba4a5f6ab433c",
     "izzi_weekly_graphs.py": "4030c1ee49453db8084345055443e2f3004bea2f6cf6ce7a5400b969da5e9a73",
-    "izzi-weekly-graph-hover.js": "9e2d246c8f8c3a644d3625ca18239be0ea42c6910e357b9625d0779f86586b8d"
+    "izzi-weekly-graph-hover.js": "434a19b0eba6ef9d448062b1801ab8562f8a611ddc6bc066070ece91b9a7d48c"
   },
   "renderer": {
     "library": "Izzi",
@@ -19,7 +19,7 @@
     "line_graph_header_sha256": "9568d4a97de6f70cf76a8770c3d5958be4c7175bcd41b5966b71cb520b8144ab",
     "renderer_sha256": "76961484afed099c8a000b5ace64216c379e751d6a57b540566ba4a5f6ab433c",
     "wrapper_sha256": "4030c1ee49453db8084345055443e2f3004bea2f6cf6ce7a5400b969da5e9a73",
-    "interaction_sha256": "9e2d246c8f8c3a644d3625ca18239be0ea42c6910e357b9625d0779f86586b8d",
+    "interaction_sha256": "434a19b0eba6ef9d448062b1801ab8562f8a611ddc6bc066070ece91b9a7d48c",
     "functions": [
       "svg::make_line_graph",
       "svg::make_line_graph_annotations",
