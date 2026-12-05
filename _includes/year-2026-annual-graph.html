@@ -1,13 +1,13 @@
-<link rel="stylesheet" href="{{ '/resources/annual-results-graph.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/resources/annual-results-graph.css' | relative_url }}?v={{ site.github.build_revision }}">
 <figure class="annual-results-graph" data-annual-year="2026" data-last-week="53">
   <div class="annual-results-plot" role="region" aria-label="2026 weekly downloaders chart" tabindex="0">
     {% include year-2026-annual-graph.svg %}
   </div>
   <output hidden aria-live="polite"></output>
   <figcaption>
-    Weekly downloader counts from sampled swarms. Thin leader lines connect labels to measured weeks.
-    Gaps indicate weeks without results.
+    Hover or tap a point to see the weekly downloader count from sampled swarms.
+    Focus a series and use the arrow keys to inspect weeks. Gaps indicate weeks without results.
     <a href="{{ '/resources/year-2026-annual-graph.csv' | relative_url }}">Download weekly counts (CSV)</a>
   </figcaption>
 </figure>
-<script src="{{ '/resources/izzi-weekly-graph-hover.js' | relative_url }}" defer></script>
+<script src="{{ '/resources/izzi-weekly-graph-hover.js' | relative_url }}?v={{ site.github.build_revision }}" defer></script>

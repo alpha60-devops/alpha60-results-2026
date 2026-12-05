@@ -1,14 +1,14 @@
 {
   "schema": "alpha60.results-annual-graph/1",
   "year": 2026,
-  "source_revision": "68626abe6250acb5752370d9374a39f16ef8c169",
+  "source_revision": "9ad27d192b8d6e5d887a06ab2e1fc082c92419fa",
   "input_sha256": "8ede82bffe0907aabfef25624e4ce60eadf5dcd4596f562ea27fda4b15417965",
   "generator_sha256": {
-    "annual_results_graph.py": "c71c35c7f7445e6d465bbb31aa4d5809993206d2bf58dc15809bbba31f95aadf",
-    "annual-results-graph.css": "34bdc2b99e0cefc4d580daebcdd66a94e9f3b7ca34ceebccace5083d81fcb07a",
-    "izzi-weekly-graphs.cc": "b0e3185b3aa085f8d602400b12dbb68ed3da8c408610c38dd5fde8bb3d1283ed",
-    "izzi_weekly_graphs.py": "d76b18d6144c544f262a1d9c5a5a71df43574f06b19bd17edead047c1fc7bddc",
-    "izzi-weekly-graph-hover.js": "a18ec29bba0dbaa7a15b1843c5fb36706924e87f921a8ad586db6ef021ad57b5"
+    "annual_results_graph.py": "bad7f04bbfad2f5d84f70f96077fc30b1e229eac557c50959d2fced0f61658e2",
+    "annual-results-graph.css": "f95517c67947b2a7dc7338fb7867acbcad885624a54b7f4fe4952035b96eb5c1",
+    "izzi-weekly-graphs.cc": "8072bc4c3869fdd189c667e52e4da22f77823cbbf9710a7b59f6ce0037fc8021",
+    "izzi_weekly_graphs.py": "4030c1ee49453db8084345055443e2f3004bea2f6cf6ce7a5400b969da5e9a73",
+    "izzi-weekly-graph-hover.js": "5887416a312422ec2259893153bb63142e3302a726f1ae6052493bd645b0d106"
   },
   "renderer": {
     "library": "Izzi",
@@ -17,9 +17,9 @@
     "interaction": "izzi-weekly-graph-hover.js",
     "commit": "aefd8948b3013e138d9eb488adcee5bb12c95bbd",
     "line_graph_header_sha256": "9568d4a97de6f70cf76a8770c3d5958be4c7175bcd41b5966b71cb520b8144ab",
-    "renderer_sha256": "b0e3185b3aa085f8d602400b12dbb68ed3da8c408610c38dd5fde8bb3d1283ed",
-    "wrapper_sha256": "d76b18d6144c544f262a1d9c5a5a71df43574f06b19bd17edead047c1fc7bddc",
-    "interaction_sha256": "a18ec29bba0dbaa7a15b1843c5fb36706924e87f921a8ad586db6ef021ad57b5",
+    "renderer_sha256": "8072bc4c3869fdd189c667e52e4da22f77823cbbf9710a7b59f6ce0037fc8021",
+    "wrapper_sha256": "4030c1ee49453db8084345055443e2f3004bea2f6cf6ce7a5400b969da5e9a73",
+    "interaction_sha256": "5887416a312422ec2259893153bb63142e3302a726f1ae6052493bd645b0d106",
     "functions": [
       "svg::make_line_graph",
       "svg::make_line_graph_annotations",

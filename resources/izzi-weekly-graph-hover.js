@@ -5,8 +5,9 @@
  */
 'use strict';
 
-function bindAnnualGraph(figure, panel, groups, highlight, reset, atLabel) {
+function bindAnnualGraph(figure, panel, groups) {
   const output = figure.querySelector('output');
+  const plot = figure.querySelector('.annual-results-plot');
   const svg = panel.ownerSVGElement;
   const left = Number(panel.dataset.plotLeft);
   const right = Number(panel.dataset.plotRight);
@@ -14,7 +15,18 @@ function bindAnnualGraph(figure, panel, groups, highlight, reset, atLabel) {
   const formatCount = new Intl.NumberFormat();
   const series = new Map(groups.map(group => [group.dataset.collectionKey, group]));
   const observations = new Map();
-  let showing = '';
+  const pointsByWeek = new Map();
+  for (const point of panel.querySelectorAll('.weekly-point')) {
+    const week = Number(point.dataset.week);
+    if (!pointsByWeek.has(week)) pointsByWeek.set(week, []);
+    pointsByWeek.get(week).push({
+      key: point.closest('.izzi-line-series').dataset.collectionKey,
+      x: point.cx.baseVal.value, y: point.cy.baseVal.value
+    });
+  }
+  let activeGroup;
+  let activeWeek;
+  let activePoint;
   let selectedKey = '';
   let selectedWeek;
 
@@ -27,13 +39,37 @@ function bindAnnualGraph(figure, panel, groups, highlight, reset, atLabel) {
     return observations.get(key);
   }
 
+  function placeReadout() {
+    const dot = activePoint?.getBoundingClientRect();
+    const bounds = plot.getBoundingClientRect();
+    const x = dot && dot.left + dot.width / 2;
+    const visible = dot && x >= bounds.left && x <= bounds.right;
+    output.classList.toggle('at-point', Boolean(visible));
+    if (!visible) return;
+    const frame = figure.getBoundingClientRect();
+    const width = output.offsetWidth, height = output.offsetHeight;
+    const left = Math.max(0, Math.min(x - frame.left - width / 2, frame.width - width));
+    const above = dot.top - height - 8;
+    output.style.left = `${left}px`;
+    output.style.top = `${(above >= Math.max(bounds.top, 0) ? above : dot.bottom + 8) - frame.top}px`;
+  }
+  plot.addEventListener('scroll', placeReadout, {passive: true});
+  window.addEventListener('resize', placeReadout);
+
   function inspect(key, week) {
     const group = series.get(key);
-    if (key !== showing) {
-      if (group) highlight(group);
-      else reset();
-      showing = key;
+    if (group === activeGroup && week === activeWeek) return;
+    if (group !== activeGroup) {
+      activeGroup?.classList.remove('is-active');
+      group?.classList.add('is-active');
+      if (group) panel.dataset.activeSeries = key;
+      else delete panel.dataset.activeSeries;
+      activeGroup = group;
     }
+    activeWeek = week;
+    activePoint?.classList.remove('is-inspected');
+    activePoint = group?.querySelector(`.weekly-point[data-week="${week}"]`);
+    activePoint?.classList.add('is-inspected');
     output.hidden = !group;
     if (!group) return;
     const observed = counts(key);
@@ -42,6 +78,7 @@ function bindAnnualGraph(figure, panel, groups, highlight, reset, atLabel) {
       `${formatCount.format(observed.get(week))} downloaders` : 'No weekly result';
     const message = `${group.dataset.series} · ${label} · ${value}`;
     if (output.value !== message) output.value = message;
+    placeReadout();
   }
 
   function choose(key, week) {
@@ -50,21 +87,32 @@ function bindAnnualGraph(figure, panel, groups, highlight, reset, atLabel) {
     inspect(key, selectedWeek);
   }
 
-  function pointerWeek(event) {
-    const matrix = panel.getScreenCTM();
-    if (!matrix) return undefined;
-    const {x} = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-    if (x < left || x > right) return undefined;
-    return 1 + Math.round((x - left) / (right - left) * (lastWeek - 1));
-  }
-
   function pointedObservation(event) {
-    const label = event.target.closest('.series-label') ||
-      groups.find(item => atLabel(item, event.clientX, event.clientY))?.querySelector('.series-label');
-    const group = (label || event.target).closest('.izzi-line-series');
-    // A displaced label can sit over a different week from its measured point.
-    const week = label?.querySelector('.label-leader') ? Number(label.dataset.labelWeek) : pointerWeek(event);
-    return {key: group?.dataset.collectionKey, week};
+    const target = event.target.closest('.weekly-point, .series-label');
+    const group = event.target.closest('.izzi-line-series');
+    const matrix = panel.getScreenCTM();
+    let week;
+    if (matrix) {
+      const {x, y} = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+      week = 1 + Math.round((x - left) / (right - left) * (lastWeek - 1));
+      // Several series can occupy the same screen pixels. Resolve by distance
+      // to the actual marker centers, with the pinned series winning a tie.
+      const onLabel = target?.classList.contains('series-label');
+      let best = onLabel ? 1 : (event.pointerType === 'touch' ? 10 : 5);
+      let nearest;
+      for (const point of pointsByWeek.get(week) || []) {
+        const dx = point.x - x, dy = point.y - y;
+        const distance = Math.hypot(matrix.a * dx + matrix.c * dy, matrix.b * dx + matrix.d * dy);
+        if (distance < best || (distance === best && point.key === selectedKey)) {
+          nearest = point;
+          best = distance;
+        }
+      }
+      if (nearest) return {key: nearest.key, week};
+      if (x < left || x > right) week = undefined;
+    }
+    return {key: group?.dataset.collectionKey,
+      week: target ? Number(target.dataset.week ?? target.dataset.labelWeek) : week};
   }
   function choosePoint(event) {
     const {key, week} = pointedObservation(event);
@@ -87,7 +135,8 @@ function bindAnnualGraph(figure, panel, groups, highlight, reset, atLabel) {
   });
   panel.addEventListener('focusin', event => {
     const group = event.target.closest('.izzi-line-series');
-    if (group) choose(group.dataset.collectionKey);
+    const point = event.target.closest('.weekly-point');
+    if (group) choose(group.dataset.collectionKey, point ? Number(point.dataset.week) : undefined);
   });
   figure.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
@@ -109,11 +158,14 @@ document.querySelectorAll('[data-izzi-layout="standard"]').forEach(panel => {
   if (!groups.length) return;
   const annual = panel.closest('[data-annual-year]');
   panel.dataset.hoverReady = 'true';
+  if (annual) {
+    bindAnnualGraph(annual, panel, groups);
+    return;
+  }
   const saved = new Map(groups.map(group => {
     const texts = [...group.querySelectorAll('.series-label text')];
-    const lines = [...group.querySelectorAll(annual ? 'polyline, .label-leader' : 'polyline')];
-    const markers = [...group.querySelectorAll('circle, path, rect, polygon, line')]
-      .filter(el => !annual || !el.classList.contains('label-leader'));
+    const lines = [...group.querySelectorAll('polyline')];
+    const markers = [...group.querySelectorAll('circle, path, rect, polygon, line')];
     return [group, {texts, lines, markers,
       sizes: texts.map(t => parseFloat(getComputedStyle(t).fontSize)),
       styles: [...texts, ...lines, ...markers].map(el => [el, el.getAttribute('style')])}];
@@ -131,7 +183,6 @@ document.querySelectorAll('[data-izzi-layout="standard"]').forEach(panel => {
     saved.forEach(data => {
       data.lines.forEach(el => { el.style.stroke = 'rgba(128, 128, 128, 0.2)'; });
       data.markers.forEach(el => { el.style.fillOpacity = '0'; });
-      if (annual) data.texts.forEach(el => { el.style.opacity = '0.25'; });
     });
     if (!group) return;
     active = group;
@@ -139,7 +190,6 @@ document.querySelectorAll('[data-izzi-layout="standard"]').forEach(panel => {
     const data = saved.get(group);
     data.texts.forEach((el, i) => {
       el.style.fontSize = `${data.sizes[i] * 1.5}px`; el.style.fill = 'black';
-      if (annual) el.style.opacity = '1';
     });
     data.lines.forEach(el => { el.style.stroke = 'red'; });
     data.markers.forEach(el => {
@@ -163,10 +213,6 @@ document.querySelectorAll('[data-izzi-layout="standard"]').forEach(panel => {
         return Math.hypot(x-a.x-t*dx, y-a.y-t*dy) <= 15;
       });
     });
-  }
-  if (annual) {
-    bindAnnualGraph(annual, panel, groups, select, restore, atLabel);
-    return;
   }
   panel.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') select(null); });
   panel.addEventListener('pointermove', e => {
