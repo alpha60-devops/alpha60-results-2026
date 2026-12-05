@@ -29,6 +29,7 @@ function bindAnnualGraph(figure, panel, groups) {
   let activePoint;
   let selectedKey = '';
   let selectedWeek;
+  let tap;
 
   function counts(key) {
     if (!observations.has(key)) {
@@ -114,11 +115,6 @@ function bindAnnualGraph(figure, panel, groups) {
     return {key: group?.dataset.collectionKey,
       week: target ? Number(target.dataset.week ?? target.dataset.labelWeek) : week};
   }
-  function choosePoint(event) {
-    const {key, week} = pointedObservation(event);
-    if (key) choose(key, week);
-  }
-
   svg.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch') return;
     const pointed = pointedObservation(event);
@@ -127,18 +123,31 @@ function bindAnnualGraph(figure, panel, groups) {
     else inspect('');
   });
   svg.addEventListener('pointerleave', () => inspect(selectedKey, selectedWeek));
+  svg.addEventListener('pointerdown', () => { tap = undefined; });
   svg.addEventListener('pointerup', event => {
-    if (event.pointerType === 'touch') choosePoint(event);
+    if (event.pointerType !== 'touch') return;
+    tap = pointedObservation(event);
+    if (tap.key) choose(tap.key, tap.week);
   });
   svg.addEventListener('click', event => {
-    if (event.pointerType !== 'touch') choosePoint(event);
+    // A touch click may round the coordinates and focus a different series
+    // under the finger. Preserve the full-precision tap for keyboard navigation.
+    const {key, week} = tap || pointedObservation(event);
+    tap = undefined;
+    if (!key) return;
+    const group = series.get(key);
+    const point = group.querySelector(`.weekly-point[data-week="${week}"]`);
+    (point || group).focus({preventScroll: true});
+    choose(key, week);
   });
   panel.addEventListener('focusin', event => {
+    if (tap && !event.target.matches(':focus-visible')) return;
     const group = event.target.closest('.izzi-line-series');
     const point = event.target.closest('.weekly-point');
     if (group) choose(group.dataset.collectionKey, point ? Number(point.dataset.week) : undefined);
   });
   figure.addEventListener('keydown', event => {
+    tap = undefined;
     if (event.key === 'Escape') {
       choose('');
       return;
