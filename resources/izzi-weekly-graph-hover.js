@@ -58,21 +58,24 @@ function bindAnnualGraph(figure, panel, groups, highlight, reset, atLabel) {
     return 1 + Math.round((x - left) / (right - left) * (lastWeek - 1));
   }
 
-  function pointedKey(event) {
-    const group = event.target.closest('.izzi-line-series');
-    if (event.target.closest('.series-label')) return group.dataset.collectionKey;
-    const label = groups.find(item => atLabel(item, event.clientX, event.clientY));
-    return (label || group)?.dataset.collectionKey;
+  function pointedObservation(event) {
+    const label = event.target.closest('.series-label') ||
+      groups.find(item => atLabel(item, event.clientX, event.clientY))?.querySelector('.series-label');
+    const group = (label || event.target).closest('.izzi-line-series');
+    // A displaced label can sit over a different week from its measured point.
+    const week = label?.querySelector('.label-leader') ? Number(label.dataset.labelWeek) : pointerWeek(event);
+    return {key: group?.dataset.collectionKey, week};
   }
   function choosePoint(event) {
-    const key = pointedKey(event);
-    if (key) choose(key, pointerWeek(event));
+    const {key, week} = pointedObservation(event);
+    if (key) choose(key, week);
   }
 
   svg.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch') return;
-    const key = pointedKey(event) || selectedKey;
-    if (key) inspect(key, pointerWeek(event) ?? Array.from(counts(key).keys()).at(-1));
+    const pointed = pointedObservation(event);
+    const key = pointed.key || selectedKey;
+    if (key) inspect(key, pointed.week ?? Array.from(counts(key).keys()).at(-1));
     else inspect('');
   });
   svg.addEventListener('pointerleave', () => inspect(selectedKey, selectedWeek));
@@ -108,8 +111,9 @@ document.querySelectorAll('[data-izzi-layout="standard"]').forEach(panel => {
   panel.dataset.hoverReady = 'true';
   const saved = new Map(groups.map(group => {
     const texts = [...group.querySelectorAll('.series-label text')];
-    const lines = [...group.querySelectorAll('polyline')];
-    const markers = [...group.querySelectorAll('circle, path, rect, polygon, line')];
+    const lines = [...group.querySelectorAll(annual ? 'polyline, .label-leader' : 'polyline')];
+    const markers = [...group.querySelectorAll('circle, path, rect, polygon, line')]
+      .filter(el => !annual || !el.classList.contains('label-leader'));
     return [group, {texts, lines, markers,
       sizes: texts.map(t => parseFloat(getComputedStyle(t).fontSize)),
       styles: [...texts, ...lines, ...markers].map(el => [el, el.getAttribute('style')])}];
