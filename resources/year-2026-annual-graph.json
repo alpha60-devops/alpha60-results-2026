@@ -1,7 +1,7 @@
 {
   "schema": "alpha60.results-annual-graph/1",
   "year": 2026,
-  "source_revision": "e0f559985654527cca949911646ade1a7bd1cf4f",
+  "source_revision": "31f5152977dd7b47bff5e1faba7cbe5e773e5e2c",
   "input_sha256": "8ede82bffe0907aabfef25624e4ce60eadf5dcd4596f562ea27fda4b15417965",
   "generator_sha256": {
     "annual_results_graph.py": "3cf1e092ed4c1be63a14557078e08ac0b6220bc09c75679dbdd61d2c2cdfc92c",
@@ -10,15 +10,15 @@
     "izzi_weekly_graphs.py": "4030c1ee49453db8084345055443e2f3004bea2f6cf6ce7a5400b969da5e9a73",
     "izzi-weekly-graph-hover.js": "ba50d7f921abc84ef9f66861edeac724153116464942cb04f6e1c12ca0935f53",
     "src.js/izzi-graph-hover-txt-polyline-red-kusama.js": "775c777b4713023b2b779f12d807a31cab2b67be6186a2e811553caf78168dd9",
-    "resources.static/wasm/izzi-visualization.js": "345f77cf3a1f79c16046c824b629bb3bbd372103685490d7f104196ef82dff09",
-    "resources.static/wasm/izzi-visualization.wasm": "9552f49708edcb113ee57d72c6506d7aa0c5187c0a013e8de6d75b801a809ad7"
+    "resources.static/wasm/izzi-visualization.js": "ef5703e39429d3aa21813eb314259a38de239f3a1dae094484b697886b298397",
+    "resources.static/wasm/izzi-visualization.wasm": "01854e0a3e96566416030bafa854b3e40f9232dfcc1487ec02e0f6060e9aff6f"
   },
   "renderer": {
     "library": "Izzi",
     "default_layout": "izzi-standard",
     "reference": "https://alpha60-devops.github.io/alpha60-results-animation/docs/disney_plus.html",
     "interaction": "izzi-weekly-graph-hover.js",
-    "commit": "071b4f3c9881f33f1eddd0f1970d6b0911c6c2df",
+    "commit": "901470ca439687f396c0629da9a8e4414f353866",
     "line_graph_header_sha256": "e55b47d3c51ff635cee5567deab6139f382ea89b9c8d3b06e527eb69e9fe5ca4",
     "renderer_sha256": "76961484afed099c8a000b5ace64216c379e751d6a57b540566ba4a5f6ab433c",
     "wrapper_sha256": "4030c1ee49453db8084345055443e2f3004bea2f6cf6ce7a5400b969da5e9a73",
