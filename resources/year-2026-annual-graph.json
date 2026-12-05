@@ -1,15 +1,15 @@
 {
   "schema": "alpha60.results-annual-graph/1",
   "year": 2026,
-  "source_revision": "8625fdc048a2a4c9fb9e74f7583be745d481b81f",
+  "source_revision": "c16c1186b70af2d864067990ea3661c88489ce98",
   "input_sha256": "8ede82bffe0907aabfef25624e4ce60eadf5dcd4596f562ea27fda4b15417965",
   "generator_sha256": {
-    "annual_results_graph.py": "3cf1e092ed4c1be63a14557078e08ac0b6220bc09c75679dbdd61d2c2cdfc92c",
+    "annual_results_graph.py": "1d8ef2fd03993548b2d46535bf6c6fd354f35c27d7b24fde8a0d9c68e52b1d20",
     "annual-results-graph.css": "59cbd0ba33e69c837dcb195687e07ba02179141d1a1b0a6cdef1f864a34cd410",
     "izzi-weekly-graphs.cc": "76961484afed099c8a000b5ace64216c379e751d6a57b540566ba4a5f6ab433c",
     "izzi_weekly_graphs.py": "4030c1ee49453db8084345055443e2f3004bea2f6cf6ce7a5400b969da5e9a73",
     "izzi-weekly-graph-hover.js": "ba50d7f921abc84ef9f66861edeac724153116464942cb04f6e1c12ca0935f53",
-    "src.js/izzi-graph-hover-txt-polyline-red-kusama.js": "775c777b4713023b2b779f12d807a31cab2b67be6186a2e811553caf78168dd9",
+    "src.js/izzi-graph-hover-txt-polyline-red-kusama.js": "2eba2a8a1dec1067fd30cb46f79b32c3dbe06340b8d445f9ceeb2c30f665dd55",
     "resources.static/wasm/izzi-visualization.js": "ef5703e39429d3aa21813eb314259a38de239f3a1dae094484b697886b298397",
     "resources.static/wasm/izzi-visualization.wasm": "01854e0a3e96566416030bafa854b3e40f9232dfcc1487ec02e0f6060e9aff6f"
   },
@@ -18,7 +18,7 @@
     "default_layout": "izzi-standard",
     "reference": "https://alpha60-devops.github.io/alpha60-results-animation/docs/disney_plus.html",
     "interaction": "izzi-weekly-graph-hover.js",
-    "commit": "901470ca439687f396c0629da9a8e4414f353866",
+    "commit": "edec4ff80d4f6c8e6f89b3dcd76d2d5c68a6e122",
     "line_graph_header_sha256": "e55b47d3c51ff635cee5567deab6139f382ea89b9c8d3b06e527eb69e9fe5ca4",
     "renderer_sha256": "76961484afed099c8a000b5ace64216c379e751d6a57b540566ba4a5f6ab433c",
     "wrapper_sha256": "4030c1ee49453db8084345055443e2f3004bea2f6cf6ce7a5400b969da5e9a73",

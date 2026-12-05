@@ -1,5 +1,5 @@
 /* Kusama title picker for the annual Izzi line graph. The chart owns the
- * selected series and week. This extension resolves overlapping titles. */
+ * selected series and week. This extension groups nearby final observations. */
 (() => {
   'use strict';
 
@@ -31,12 +31,19 @@
       point.y >= rect.top && point.y <= rect.bottom;
   }
 
+  function endpointCenter(dot) {
+    const matrix = dot.getScreenCTM();
+    return matrix && new DOMPoint(dot.cx.baseVal.value, dot.cy.baseVal.value).matrixTransform(matrix);
+  }
+
   window.izziKusamaPicker = function (figure, groups, choose, restore) {
     const plot = figure.querySelector('.annual-results-plot');
-    const labels = new Map();
+    const endpoints = new Map();
     for (const group of groups) {
-      const text = group.querySelector('.series-label text');
-      if (text) labels.set(group, text);
+      // The annual chart emits the measured weekly points in chronological order.
+      const points = group.querySelectorAll('circle.weekly-point');
+      const dot = points[points.length - 1];
+      if (dot) endpoints.set(group, {dot, text: group.querySelector('.series-label text')});
     }
     const box = document.createElement('div');
     box.className = 'kusama-orbit';
@@ -158,27 +165,28 @@
         }
         return true;
       }
-      const text = labels.get(group);
-      if (!text || isolated === group) return false;
-      const anchor = text.getBoundingClientRect();
-      if (event) {
-        pointer = {x: event.clientX, y: event.clientY};
-        if (!containsPoint(anchor, pointer)) return false;
-      }
+      const active = endpoints.get(group);
+      if (!active || isolated === group) return false;
+      if (event) pointer = {x: event.clientX, y: event.clientY};
+      const title = active.text?.getBoundingClientRect();
+      const anchor = title?.width && (!event || containsPoint(title, pointer))
+        ? title : active.dot.getBoundingClientRect();
+      if (event && !containsPoint(anchor, pointer)) return false;
+
+      const center = endpointCenter(active.dot);
+      if (!center) return false;
       const members = new Map();
-      let overlaps = false;
-      for (const [candidate, node] of labels) {
-        const rect = candidate === group ? anchor : node.getBoundingClientRect();
-        if (!rect.width || !rect.height) continue;
-        const dx = Math.max(anchor.left - rect.right, rect.left - anchor.right);
-        const dy = Math.max(anchor.top - rect.bottom, rect.top - anchor.bottom);
-        if (Math.hypot(Math.max(0, dx), Math.max(0, dy)) > 10) continue;
-        if (candidate !== group && dx < 0 && dy < 0) overlaps = true;
-        members.set(candidate.dataset.collectionKey, {
-          label: node.textContent.trim(), week: Number(node.closest('.series-label').dataset.labelWeek), rect
+      for (const [candidate, {dot, text}] of endpoints) {
+        const point = candidate === group ? center : endpointCenter(dot);
+        if (!point || Math.hypot(point.x - center.x, point.y - center.y) > 10) continue;
+        const key = candidate.dataset.collectionKey;
+        members.set(key, {
+          label: text?.textContent.trim() || candidate.dataset.series || key,
+          week: Number(dot.dataset.week),
+          rect: text?.getBoundingClientRect() ?? dot.getBoundingClientRect()
         });
       }
-      if (!overlaps) { isolated = group; return false; }
+      if (members.size < 2) { isolated = group; return false; }
       held = undefined;
       current = {group, anchor, members, focus};
       draw(current);
@@ -186,7 +194,7 @@
     }
 
     function holdCluster(at) {
-      held = [...current.members.values()].map(member => member.rect);
+      held = [current.anchor, ...Array.from(current.members.values(), member => member.rect)];
       // Ignore pointer jitter directly under the leaf as it disappears.
       if (at) held.push(new DOMRect(at.x - 3, at.y - 3, 6, 6));
     }
