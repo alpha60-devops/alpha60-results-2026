@@ -93,7 +93,10 @@
   fill: #a00 !important;
   text-decoration: underline;
 }
-.kusama-orbit [role="button"]:focus-visible circle:first-of-type {
-  stroke: #171717;
-  stroke-width: 2;
+.kusama-orbit [role="button"]:focus-visible circle:last-of-type {
+  /* A 2 px stroke on a 4 px radius keeps the focus ring inside the 5 px dot. */
+  r: 4px;
+  fill: white !important;
+  stroke-opacity: 1 !important;
+  stroke-width: 2px !important;
 }
