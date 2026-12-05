@@ -1,10 +1,10 @@
 {
   "schema": "alpha60.results-annual-graph/1",
   "year": 2026,
-  "source_revision": "c16c1186b70af2d864067990ea3661c88489ce98",
-  "input_sha256": "8ede82bffe0907aabfef25624e4ce60eadf5dcd4596f562ea27fda4b15417965",
+  "source_revision": "6a9b04ba0bb78068d96829069a3ed8a50e1dd74d",
+  "input_sha256": "c4a20b0b937c621470b6b9318a2283c971f804cdc9ae05f751184d23df87eee4",
   "generator_sha256": {
-    "annual_results_graph.py": "1d8ef2fd03993548b2d46535bf6c6fd354f35c27d7b24fde8a0d9c68e52b1d20",
+    "annual_results_graph.py": "1b81f19dea87695ead8505018a1bd4b1ba4448bad286d31a200fef52d4c62454",
     "annual-results-graph.css": "59cbd0ba33e69c837dcb195687e07ba02179141d1a1b0a6cdef1f864a34cd410",
     "izzi-weekly-graphs.cc": "76961484afed099c8a000b5ace64216c379e751d6a57b540566ba4a5f6ab433c",
     "izzi_weekly_graphs.py": "4030c1ee49453db8084345055443e2f3004bea2f6cf6ce7a5400b969da5e9a73",
@@ -43,7 +43,7 @@
       120000000
     ]
   },
-  "observations": 1502,
+  "observations": 1946,
   "coverage": {
     "acolyte-107": {
       "audit": "docs/itemized/acolyte-107-sample-cache-audit.html",
@@ -723,6 +723,281 @@
       "weeks": 26,
       "first_week": 5,
       "last_week": 30
+    },
+    "alien-earth-101": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/alien-earth-101-sample-cache-audit.html",
+      "title": "Alien: Earth (alien-earth-101)",
+      "weeks": 5,
+      "first_week": 2,
+      "last_week": 6
+    },
+    "alien-earth-106": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/alien-earth-106-sample-cache-audit.html",
+      "title": "Alien: Earth (alien-earth-106)",
+      "weeks": 9,
+      "first_week": 2,
+      "last_week": 10
+    },
+    "american-revolution-2025": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/american-revolution-2025-sample-cache-audit.html",
+      "title": "American Revolution",
+      "weeks": 19,
+      "first_week": 1,
+      "last_week": 19
+    },
+    "ballard-01": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/ballard-01-sample-cache-audit.html",
+      "title": "Ballard",
+      "weeks": 1,
+      "first_week": 1,
+      "last_week": 1
+    },
+    "beatles-anthology": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/beatles-anthology-sample-cache-audit.html",
+      "title": "The Beatles: Anthology",
+      "weeks": 9,
+      "first_week": 2,
+      "last_week": 10
+    },
+    "chief-of-war-101": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/chief-of-war-101-sample-cache-audit.html",
+      "title": "Chief of War (chief-of-war-101)",
+      "weeks": 4,
+      "first_week": 1,
+      "last_week": 4
+    },
+    "dan-da-dan-210": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/dan-da-dan-210-sample-cache-audit.html",
+      "title": "Dan Da Dan",
+      "weeks": 9,
+      "first_week": 1,
+      "last_week": 9
+    },
+    "death-by-lightning": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/death-by-lightning-sample-cache-audit.html",
+      "title": "Death by Lightning",
+      "weeks": 7,
+      "first_week": 1,
+      "last_week": 7
+    },
+    "demon-slayer-kimetsu-no-yaiba-the-movie-infinity-castle": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/demon-slayer-kimetsu-no-yaiba-the-movie-infinity-castle-sample-cache-audit.html",
+      "title": "Demon Slayer Kimetsu No Yaiba The Movie Infinity Castle",
+      "weeks": 25,
+      "first_week": 1,
+      "last_week": 25
+    },
+    "down-cemetery-road-101": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/down-cemetery-road-101-sample-cache-audit.html",
+      "title": "Down Cemetery Road",
+      "weeks": 5,
+      "first_week": 2,
+      "last_week": 6
+    },
+    "eyes-of-wakanda-01": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/eyes-of-wakanda-01-sample-cache-audit.html",
+      "title": "Eyes of Wakanda",
+      "weeks": 4,
+      "first_week": 1,
+      "last_week": 4
+    },
+    "fallout-2024-201": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/fallout-2024-201-sample-cache-audit.html",
+      "title": "Fallout",
+      "weeks": 23,
+      "first_week": 2,
+      "last_week": 24
+    },
+    "frankenstein-2025": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/frankenstein-2025-sample-cache-audit.html",
+      "title": "Frankenstein",
+      "weeks": 18,
+      "first_week": 1,
+      "last_week": 18
+    },
+    "gen-v-201": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/gen-v-201-sample-cache-audit.html",
+      "title": "Gen V (gen-v-201)",
+      "weeks": 10,
+      "first_week": 2,
+      "last_week": 11
+    },
+    "gen-v-206": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/gen-v-206-sample-cache-audit.html",
+      "title": "Gen V (gen-v-206)",
+      "weeks": 14,
+      "first_week": 2,
+      "last_week": 15
+    },
+    "highest-2-lowest": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/highest-2-lowest-sample-cache-audit.html",
+      "title": "Highest 2 Lowest",
+      "weeks": 9,
+      "first_week": 1,
+      "last_week": 9
+    },
+    "long-story-short-01": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/long-story-short-01-sample-cache-audit.html",
+      "title": "The Long Story Short",
+      "weeks": 7,
+      "first_week": 1,
+      "last_week": 7
+    },
+    "lowdown-101": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/lowdown-101-sample-cache-audit.html",
+      "title": "The Lowdown",
+      "weeks": 1,
+      "first_week": 1,
+      "last_week": 1
+    },
+    "nouvelle-vague": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/nouvelle-vague-sample-cache-audit.html",
+      "title": "Nouvelle Vauge",
+      "weeks": 5,
+      "first_week": 1,
+      "last_week": 5
+    },
+    "one-battle-after-another": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/one-battle-after-another-sample-cache-audit.html",
+      "title": "One Battle After Another",
+      "weeks": 8,
+      "first_week": 1,
+      "last_week": 8
+    },
+    "only-murders-in-the-building-501": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/only-murders-in-the-building-501-sample-cache-audit.html",
+      "title": "Only Murders In the Building (only-murders-in-the-building-501)",
+      "weeks": 9,
+      "first_week": 1,
+      "last_week": 9
+    },
+    "only-murders-in-the-building-508": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/only-murders-in-the-building-508-sample-cache-audit.html",
+      "title": "Only Murders In the Building (only-murders-in-the-building-508)",
+      "weeks": 14,
+      "first_week": 1,
+      "last_week": 14
+    },
+    "pluribus-107": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/pluribus-107-sample-cache-audit.html",
+      "title": "Pluribus",
+      "weeks": 13,
+      "first_week": 1,
+      "last_week": 13
+    },
+    "predator-badlands": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/predator-badlands-sample-cache-audit.html",
+      "title": "Predator Badlands",
+      "weeks": 23,
+      "first_week": 1,
+      "last_week": 23
+    },
+    "prehistoric-planet-03": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/prehistoric-planet-03-sample-cache-audit.html",
+      "title": "Prehistoric Planet",
+      "weeks": 21,
+      "first_week": 1,
+      "last_week": 21
+    },
+    "sean-combs-the-reckoning": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/sean-combs-the-reckoning-sample-cache-audit.html",
+      "title": "Sean Combs: The Reckoning",
+      "weeks": 21,
+      "first_week": 1,
+      "last_week": 21
+    },
+    "south-park-27": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/south-park-27-sample-cache-audit.html",
+      "title": "South Park",
+      "weeks": 3,
+      "first_week": 1,
+      "last_week": 3
+    },
+    "star-wars-visions-03": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/star-wars-visions-03-sample-cache-audit.html",
+      "title": "Star Wars: Visions",
+      "weeks": 16,
+      "first_week": 2,
+      "last_week": 17
+    },
+    "stranger-things-05.1": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/stranger-things-05.1-sample-cache-audit.html",
+      "title": "Stranger Things (stranger-things-05.1)",
+      "weeks": 22,
+      "first_week": 1,
+      "last_week": 22
+    },
+    "stranger-things-05.2": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/stranger-things-05.2-sample-cache-audit.html",
+      "title": "Stranger Things (stranger-things-05.2)",
+      "weeks": 25,
+      "first_week": 1,
+      "last_week": 25
+    },
+    "summer-i-turned-pretty-311": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/summer-i-turned-pretty-311-sample-cache-audit.html",
+      "title": "Summer I turned pretty",
+      "weeks": 11,
+      "first_week": 1,
+      "last_week": 11
+    },
+    "tron-ares": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/tron-ares-sample-cache-audit.html",
+      "title": "Tron Ares",
+      "weeks": 21,
+      "first_week": 1,
+      "last_week": 21
+    },
+    "weapons-2025": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/weapons-2025-sample-cache-audit.html",
+      "title": "Weapons",
+      "weeks": 10,
+      "first_week": 2,
+      "last_week": 11
+    },
+    "wednesday-02.1": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/wednesday-02.1-sample-cache-audit.html",
+      "title": "Wednesday (wednesday-02.1)",
+      "weeks": 4,
+      "first_week": 2,
+      "last_week": 5
+    },
+    "wednesday-02.2": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/wednesday-02.2-sample-cache-audit.html",
+      "title": "Wednesday (wednesday-02.2)",
+      "weeks": 8,
+      "first_week": 2,
+      "last_week": 9
+    },
+    "wicked-for-good-2025": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/wicked-for-good-2025-sample-cache-audit.html",
+      "title": "Wicked: For Good",
+      "weeks": 14,
+      "first_week": 1,
+      "last_week": 14
+    },
+    "witcher-04": {
+      "audit": "https://alpha60-devops.github.io/alpha60-results-2025/docs/itemized/witcher-04-sample-cache-audit.html",
+      "title": "Witcher",
+      "weeks": 17,
+      "first_week": 1,
+      "last_week": 17
+    }
+  },
+  "sources": {
+    "2026": {
+      "revision": "6a9b04ba0bb78068d96829069a3ed8a50e1dd74d",
+      "input_sha256": "8ede82bffe0907aabfef25624e4ce60eadf5dcd4596f562ea27fda4b15417965",
+      "series": 97,
+      "observations": 1502
+    },
+    "2025": {
+      "revision": "7fab49592c5dc21fd27aa9d4d9fb7e4105233e31",
+      "input_sha256": "3d5006b65f4d5d9a919c4d2c1a69b3399c5a95cd2204afa78eff86c4eaf336c6",
+      "snapshot": "resources/year-2026-annual-graph-from-2025.json",
+      "snapshot_sha256": "b752892b43c5a2edba5fb9c30d685b5896bb6ee9e7a44038807646ddf54d3ecc",
+      "series": 37,
+      "observations": 444
     }
   }
 }
