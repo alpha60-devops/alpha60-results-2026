@@ -88,6 +88,29 @@ function bindAnnualGraph(figure, panel, groups) {
     inspect(key, selectedWeek);
   }
 
+  function focusPoint(key, week) {
+    tap = undefined;
+    const group = series.get(key);
+    const point = group.querySelector(`.weekly-point[data-week="${week}"]`);
+    (point || group).focus({preventScroll: true});
+    choose(key, week);
+  }
+
+  const picker = figure.hasAttribute('data-kusama-picker')
+    ? window.izziKusamaPicker?.(figure, groups, focusPoint, () => inspect(selectedKey, selectedWeek))
+    : undefined;
+
+  function clearSelection() {
+    picker?.reset(true);
+    choose('');
+  }
+
+  // A pointer-opened picker can be visible while focus is outside the chart.
+  if (picker) document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !figure.contains(event.target) && picker.holds())
+      clearSelection();
+  });
+
   function pointedObservation(event) {
     const target = event.target.closest('.weekly-point, .series-label');
     const group = event.target.closest('.izzi-line-series');
@@ -116,29 +139,34 @@ function bindAnnualGraph(figure, panel, groups) {
       week: target ? Number(target.dataset.week ?? target.dataset.labelWeek) : week};
   }
   svg.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch' || picker?.holds()) return;
     const pointed = pointedObservation(event);
     const key = pointed.key || selectedKey;
     if (key) inspect(key, pointed.week ?? Array.from(counts(key).keys()).at(-1));
     else inspect('');
+    if (pointed.key) picker?.open(activeGroup, event);
   });
-  svg.addEventListener('pointerleave', () => inspect(selectedKey, selectedWeek));
+  svg.addEventListener('pointerleave', () => {
+    if (!picker?.holds()) inspect(selectedKey, selectedWeek);
+  });
   svg.addEventListener('pointerdown', () => { tap = undefined; });
   svg.addEventListener('pointerup', event => {
     if (event.pointerType !== 'touch') return;
     tap = pointedObservation(event);
-    if (tap.key) choose(tap.key, tap.week);
+    if (tap.key) {
+      inspect(tap.key, tap.week);
+      tap.opened = picker?.open(activeGroup, event);
+      if (!tap.opened) choose(tap.key, tap.week);
+    }
   });
   svg.addEventListener('click', event => {
     // A touch click may round the coordinates and focus a different series
     // under the finger. Preserve the full-precision tap for keyboard navigation.
-    const {key, week} = tap || pointedObservation(event);
+    const {key, week, opened} = tap || pointedObservation(event);
     tap = undefined;
-    if (!key) return;
-    const group = series.get(key);
-    const point = group.querySelector(`.weekly-point[data-week="${week}"]`);
-    (point || group).focus({preventScroll: true});
-    choose(key, week);
+    if (!key || opened) return;
+    inspect(key, week);
+    if (!picker?.open(activeGroup, event)) focusPoint(key, week);
   });
   panel.addEventListener('focusin', event => {
     if (tap && !event.target.matches(':focus-visible')) return;
@@ -146,13 +174,21 @@ function bindAnnualGraph(figure, panel, groups) {
     const point = event.target.closest('.weekly-point');
     if (group) choose(group.dataset.collectionKey, point ? Number(point.dataset.week) : undefined);
   });
-  panel.addEventListener('focusout', event => {
-    if (!panel.contains(event.relatedTarget)) choose('');
+  const focusRegion = picker ? figure : panel;
+  focusRegion.addEventListener('focusout', event => {
+    const next = event.relatedTarget;
+    if (panel.contains(next) || (picker && figure.contains(next) && next.closest('.kusama-orbit'))) return;
+    choose('');
   });
   figure.addEventListener('keydown', event => {
     tap = undefined;
     if (event.key === 'Escape') {
-      choose('');
+      clearSelection();
+      return;
+    }
+    const group = event.target.closest('.izzi-line-series');
+    if (group && event.key === 'Enter' && picker?.open(group, null, true)) {
+      event.preventDefault();
       return;
     }
     if (event.target.closest('.izzi-line-series') && selectedKey &&

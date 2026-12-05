@@ -1,25 +1,28 @@
 {
   "schema": "alpha60.results-annual-graph/1",
   "year": 2026,
-  "source_revision": "0b117a5f55f65e9339edbe26cc797be61a7e0562",
+  "source_revision": "e0f559985654527cca949911646ade1a7bd1cf4f",
   "input_sha256": "8ede82bffe0907aabfef25624e4ce60eadf5dcd4596f562ea27fda4b15417965",
   "generator_sha256": {
-    "annual_results_graph.py": "ac22926317f1ea1210620a6d7ba8947037269edfc3fab755ce71a1ef7e601ea9",
-    "annual-results-graph.css": "6a8ca79d5c07e62dc54022a8a87a24df21c554c830882192df11ec94a703a46d",
+    "annual_results_graph.py": "3cf1e092ed4c1be63a14557078e08ac0b6220bc09c75679dbdd61d2c2cdfc92c",
+    "annual-results-graph.css": "450aadca42d826b2cac437cc0732033fbfb4287c6d78aa320bb8982d838b5474",
     "izzi-weekly-graphs.cc": "76961484afed099c8a000b5ace64216c379e751d6a57b540566ba4a5f6ab433c",
     "izzi_weekly_graphs.py": "4030c1ee49453db8084345055443e2f3004bea2f6cf6ce7a5400b969da5e9a73",
-    "izzi-weekly-graph-hover.js": "434a19b0eba6ef9d448062b1801ab8562f8a611ddc6bc066070ece91b9a7d48c"
+    "izzi-weekly-graph-hover.js": "ba50d7f921abc84ef9f66861edeac724153116464942cb04f6e1c12ca0935f53",
+    "src.js/izzi-graph-hover-txt-polyline-red-kusama.js": "775c777b4713023b2b779f12d807a31cab2b67be6186a2e811553caf78168dd9",
+    "resources.static/wasm/izzi-visualization.js": "345f77cf3a1f79c16046c824b629bb3bbd372103685490d7f104196ef82dff09",
+    "resources.static/wasm/izzi-visualization.wasm": "9552f49708edcb113ee57d72c6506d7aa0c5187c0a013e8de6d75b801a809ad7"
   },
   "renderer": {
     "library": "Izzi",
     "default_layout": "izzi-standard",
     "reference": "https://alpha60-devops.github.io/alpha60-results-animation/docs/disney_plus.html",
     "interaction": "izzi-weekly-graph-hover.js",
-    "commit": "aefd8948b3013e138d9eb488adcee5bb12c95bbd",
-    "line_graph_header_sha256": "9568d4a97de6f70cf76a8770c3d5958be4c7175bcd41b5966b71cb520b8144ab",
+    "commit": "071b4f3c9881f33f1eddd0f1970d6b0911c6c2df",
+    "line_graph_header_sha256": "e55b47d3c51ff635cee5567deab6139f382ea89b9c8d3b06e527eb69e9fe5ca4",
     "renderer_sha256": "76961484afed099c8a000b5ace64216c379e751d6a57b540566ba4a5f6ab433c",
     "wrapper_sha256": "4030c1ee49453db8084345055443e2f3004bea2f6cf6ce7a5400b969da5e9a73",
-    "interaction_sha256": "434a19b0eba6ef9d448062b1801ab8562f8a611ddc6bc066070ece91b9a7d48c",
+    "interaction_sha256": "ba50d7f921abc84ef9f66861edeac724153116464942cb04f6e1c12ca0935f53",
     "functions": [
       "svg::make_line_graph",
       "svg::make_line_graph_annotations",

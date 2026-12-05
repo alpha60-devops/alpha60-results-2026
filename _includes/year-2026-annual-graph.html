@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="{{ '/resources/annual-results-graph.css' | relative_url }}?v={{ site.github.build_revision }}">
-<figure class="annual-results-graph" data-annual-year="2026" data-last-week="53">
+<figure class="annual-results-graph" data-annual-year="2026" data-last-week="53" data-kusama-picker>
   <div class="annual-results-plot" role="region" aria-label="2026 weekly downloaders chart" tabindex="0">
     {% include year-2026-annual-graph.svg %}
   </div>
@@ -7,7 +7,9 @@
   <figcaption>
     Hover or tap a line to see its weekly points and downloader counts from sampled swarms.
     Focus a series and use the arrow keys to inspect weeks. Gaps indicate weeks without results.
+    Hover or tap an overlapping title, or press Enter on a focused series, to choose a title from its orbit.
     <a href="{{ '/resources/year-2026-annual-graph.csv' | relative_url }}">Download weekly counts (CSV)</a>
   </figcaption>
 </figure>
+<script src="{{ '/resources/izzi-graph-hover-txt-polyline-red-kusama.js' | relative_url }}?v={{ site.github.build_revision }}" defer></script>
 <script src="{{ '/resources/izzi-weekly-graph-hover.js' | relative_url }}?v={{ site.github.build_revision }}" defer></script>

@@ -66,3 +66,34 @@
   color: white;
   font-size: .875rem;
 }
+
+.kusama-orbit {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border: 1px solid #777;
+  border-radius: .4rem;
+  box-shadow: 0 2px 8px #0003;
+}
+.kusama-orbit svg {
+  display: block;
+  max-width: none;
+}
+.kusama-orbit [role="button"] { cursor: pointer; }
+.kusama-orbit [role="button"]:focus-visible { outline: none; }
+.kusama-orbit [role="button"] text { pointer-events: bounding-box; }
+.kusama-orbit :is([aria-pressed="true"], [role="button"]:hover, [role="button"]:focus) circle:last-of-type {
+  fill: #c21717 !important;
+  stroke: #a00 !important;
+}
+.kusama-orbit :is([role="button"]:hover, [role="button"]:focus) text {
+  fill: #a00 !important;
+  text-decoration: underline;
+}
+.kusama-orbit [role="button"]:focus-visible circle:first-of-type {
+  stroke: #171717;
+  stroke-width: 2;
+}
