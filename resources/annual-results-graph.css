@@ -116,6 +116,10 @@
   max-width: none;
 }
 .kusama-orbit [role="button"] { cursor: pointer; }
+/* The open orbit marks focus on the dot and title. SVG outlines frame the
+   whole leaf, or the chart series behind it when the hub receives a press. */
+[data-kusama-picker="v2"]:has(.izzi-line-series[aria-expanded="true"]) :is(.izzi-line-series, .weekly-point):focus,
+.kusama-orbit[data-kusama-version="v2"] [role="button"]:focus,
 .kusama-orbit [role="button"]:focus-visible { outline: none; }
 .kusama-orbit [role="button"] text { pointer-events: bounding-box; }
 .kusama-orbit :is([aria-pressed="true"], [role="button"]:hover, [role="button"]:focus) circle:last-of-type {
