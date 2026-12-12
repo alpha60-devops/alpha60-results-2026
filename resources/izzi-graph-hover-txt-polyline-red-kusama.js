@@ -248,8 +248,10 @@
         }
         box.replaceChildren(document.adoptNode(svg));
         box.hidden = false;
-        if (centered) cluster.slots = positionAtContact(svg, box, cluster.origin);
-        else position(svg, cluster.anchor);
+        if (centered) {
+          cluster.slots = positionAtContact(svg, box, cluster.origin);
+          cluster.group.setAttribute('aria-expanded', 'true');
+        } else position(svg, cluster.anchor);
         if (cluster.focus) focusLeaf();
       } catch (error) {
         if (current !== cluster) return;
@@ -298,7 +300,7 @@
         openingTap: centered && event?.type === 'pointerup' && event.pointerType === 'touch'};
       if (centered) {
         group.setAttribute('aria-controls', box.id);
-        group.setAttribute('aria-expanded', 'true');
+        group.setAttribute('aria-expanded', 'false');
       }
       draw(current);
       return true;

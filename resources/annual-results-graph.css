@@ -76,6 +76,9 @@
 .annual-results-graph[data-kusama-picker="v2"] output.at-point {
   font-size: 1.09375rem;
 }
+[data-kusama-picker="v2"]:has(.izzi-line-series[aria-expanded="true"]) > output {
+  visibility: hidden;
+}
 
 .kusama-orbit:not([data-kusama-version="v2"]) {
   position: absolute;
