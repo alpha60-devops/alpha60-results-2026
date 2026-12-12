@@ -326,7 +326,13 @@
       close();
       choose(key, item.week);
     }
-    box.addEventListener('mousedown', event => { if (current?.openingTap) event.preventDefault(); });
+    // Hiding the tapped title can send its compatibility mousedown to the
+    // plot background. Keep the opening series active until a leaf is chosen.
+    function keepOpeningTapFocus(event) {
+      if (current?.openingTap) event.preventDefault();
+    }
+    box.addEventListener('mousedown', keepOpeningTapFocus);
+    if (centered) plot.addEventListener('mousedown', keepOpeningTapFocus);
     box.addEventListener('click', activate);
     box.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') activate(event);
