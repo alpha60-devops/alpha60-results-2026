@@ -40,8 +40,15 @@
   opacity: 1;
   fill: red !important;
 }
-.annual-results-plot .is-active .series-label text {
+:where(:not([data-kusama-picker="v2"])) > .annual-results-plot .is-active .series-label text {
   font-size: 18pt;
+}
+[data-kusama-picker="v2"] .is-active .series-label text {
+  visibility: hidden;
+  pointer-events: none;
+}
+[data-kusama-picker="v2"] [data-hover-ready] .izzi-line-series polyline {
+  pointer-events: visibleStroke;
 }
 .annual-results-plot .weekly-point.is-inspected {
   r: 6.5px;
@@ -66,8 +73,11 @@
   color: white;
   font-size: .875rem;
 }
+.annual-results-graph[data-kusama-picker="v2"] output.at-point {
+  font-size: 1.09375rem;
+}
 
-.kusama-orbit {
+.kusama-orbit:not([data-kusama-version="v2"]) {
   position: absolute;
   z-index: 2;
   box-sizing: border-box;
@@ -77,6 +87,26 @@
   border: 1px solid #777;
   border-radius: .4rem;
   box-shadow: 0 2px 8px #0003;
+}
+.kusama-orbit[data-kusama-version="v2"] {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.kusama-orbit[data-kusama-version="v2"] svg {
+  width: 100%;
+  height: 100%;
+}
+.kusama-orbit[data-kusama-version="v2"] [role="button"] {
+  pointer-events: all;
+}
+.kusama-orbit[data-kusama-version="v2"] text {
+  paint-order: stroke;
+  stroke: white !important;
+  stroke-width: 2px !important;
+  stroke-opacity: .85 !important;
 }
 .kusama-orbit svg {
   display: block;
